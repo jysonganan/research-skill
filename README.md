@@ -1,14 +1,14 @@
 # Research Skill
 
-Paper Deep Dive reviews AI and scientific-agent papers. It traces how a system works, connects claims to evidence, and explains how the authors evaluated their results.
+Paper Deep Dive reviews AI and research papers. 
 
 Extract the repository ZIP or clone the repository. Open the folder that contains this README. The project skills live in two hidden directories.
 
 | Tool | Project skill | Invoke in the tool |
 | --- | --- | --- |
-| Claude Code | [Claude instructions](.claude/skills/paper-deep-dive/SKILL.md) | `/paper-deep-dive` |
-| Codex | [Codex instructions](.agents/skills/paper-deep-dive/SKILL.md) | `$paper-deep-dive` |
-| OpenCode | [Shared instructions](.agents/skills/paper-deep-dive/SKILL.md) | Ask to use `paper-deep-dive` |
+| Claude Code | `.claude/skills/paper-deep-dive/SKILL.md` | `/paper-deep-dive` |
+| Codex | `.agents/skills/paper-deep-dive/SKILL.md` | `$paper-deep-dive` |
+| OpenCode | `.agents/skills/paper-deep-dive/SKILL.md` | Ask to use `paper-deep-dive` |
 
 ## Optional installation across projects
 
@@ -21,7 +21,7 @@ Use the skill directly in this repository or link it across projects on macOS or
 | `sh install.sh opencode` | `~/.config/opencode/skills/paper-deep-dive` or the corresponding path under `$XDG_CONFIG_HOME` |
 | `sh install.sh all` | Creates the Codex and Claude Code links. OpenCode reads both locations by default. |
 
-The [installer](install.sh) uses symbolic links, so edits carry over to future sessions. Repeating the command skips matching links. A conflicting destination stops installation and preserves existing files and earlier links. To uninstall, remove only the links printed by the installer, without a trailing slash.
+The [installer](install.sh) uses symbolic links, so edits carry over to future sessions. 
 
 ## Use in OpenCode
 
@@ -47,11 +47,11 @@ Use the paper-deep-dive skill to review paper.pdf. Trace one evaluation task
 from the initial prompt through tool calls to the final score.
 ```
 
-OpenCode can also select the skill automatically when your question matches its description. If it does not load, check that the active agent has permission to use the `skill` tool. See the [OpenCode skills guide](https://opencode.ai/docs/skills/).
+OpenCode can also select the skill automatically when your question matches its description. See the [OpenCode skills guide](https://opencode.ai/docs/skills/).
 
 ## Use in Claude Code
 
-Start Claude Code from the repository root by running `claude` in your terminal. In the Claude Code prompt, type `/paper-deep-dive` followed by a paper URL or a local PDF path and your question.
+In the Claude Code prompt, type `/paper-deep-dive` followed by a paper URL or a local PDF path and your question.
 
 For example, save a paper as `paper.pdf` in the repository root and try this prompt.
 
@@ -78,7 +78,7 @@ Try these prompts with your papers attached.
 
 ## Install Paper Deep Dive in ChatGPT
 
-If your account supports Skills, you can install a personal copy under **Plugins → Skills**. From the repository root, package the instructions, display settings, and icon together. With a Git checkout, run the following command.
+If ChatGPT, you can install a personal copy under **Plugins → Skills**. 
 
 ```bash
 git archive --format=zip --prefix=paper-deep-dive/ -o paper-deep-dive.zip HEAD:.agents/skills/paper-deep-dive
@@ -94,14 +94,7 @@ You can also select **Plugins → Skills → Add → Upload from your computer**
 
 Attach a paper and try `@paper-deep-dive Explain how the authors built the benchmark and scored each task.`
 
-The Git command packages the committed version. To update your ChatGPT copy after the repository changes, regenerate the ZIP and ask Skill Creator to update the existing skill.
 
 [OpenAI guide to Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
-## Maintaining the skill
 
-Keep both copies of `SKILL.md` identical. After editing the Codex copy, sync the Claude Code copy from the repository root.
-
-```bash
-cp .agents/skills/paper-deep-dive/SKILL.md .claude/skills/paper-deep-dive/SKILL.md
-```
